@@ -1,0 +1,124 @@
+name: 🐛 Bug Report / 报告问题
+description: Something is broken or shows the wrong value / 功能异常或数值不对
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请尽量填全下面几项。缺少交换机型号和固件版本时，绝大多数问题无法定位。
+        Please fill in as much as you can. Without the switch model and firmware version, most issues cannot be diagnosed.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description / 问题描述
+      description: |
+        What happened? What did you expect instead?
+        发生了什么？你期望的结果是什么？
+      placeholder: |
+        例如：端口速率传感器一直显示 unknown；或者打开端口开关后几秒又变回关闭。
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      description: |
+        How can this be reproduced?
+        如何复现？
+      placeholder: |
+        1. 打开「设置 → 设备与服务 → SiriVision」
+        2. 点击 XXX 开关
+        3. 观察 XXX 实体
+    validations:
+      required: true
+
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version / Home Assistant 版本
+      description: |
+        Settings → About. 设置 → 关于。
+      placeholder: "2026.12.0"
+    validations:
+      required: true
+
+  - type: input
+    id: integration_version
+    attributes:
+      label: Integration version / 集成版本
+      description: |
+        Settings → Devices & services → SiriVision, or the release page. 设置 → 设备与服务 → 集成页面，或发布页。
+      placeholder: "2.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: switch_model
+    attributes:
+      label: Switch model / 交换机型号
+      description: |
+        The model from the switch admin page (System Info), including port count.
+        交换机管理页「系统信息」里的型号，含端口规格。
+      placeholder: "SiriVision Web-Smart 8x2.5G + 1x10G SFP"
+    validations:
+      required: true
+
+  - type: input
+    id: firmware_version
+    attributes:
+      label: Firmware version / 固件版本
+      description: |
+        Switch admin page → System info. 交换机管理页 → 系统信息。
+      placeholder: "V3.0.2 (2024-07-10)"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: access
+    attributes:
+      label: Web console access / 管理页访问方式
+      description: |
+        How do you usually open the switch admin page?
+        你平时如何打开交换机管理页？
+      options:
+        - Directly, with polling paused / 直接开，轮询已暂停
+        - Directly, integration paused manually / 直接开，手动暂停过集成
+        - Browser session keeps getting kicked out / 网页会话经常被挤掉线
+        - Never open the web console / 从不开网页端
+        - Not sure / 不确定
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log / 相关日志
+      description: |
+        Settings → System → Logs, filter by `sirivision_switch`. Enable debug logging under the integration's ⋮ menu if needed.
+        设置 → 系统 → 日志，筛选 `sirivision_switch`。需要更多细节时，在集成卡片的 ⋮ 菜单里打开调试日志。
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: Already tried / 已经尝试过
+      options:
+        - label: Restarted the integration / 重启过这个集成
+        - label: Restarted Home Assistant / 重启过 Home Assistant
+        - label: Removed and re-added the integration / 删除并重新添加过集成
+        - label: Confirmed the switch admin page works with the same account / 用同一账号能正常登录交换机管理页
+        - label: Ran probe.py against the switch / 对交换机跑过 probe.py 自检
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context / 其他说明
+      description: |
+        Screenshots, entity IDs, dashboard cards involved, anything else.
+        截图、实体 ID、涉及的仪表盘卡片等。
+    validations:
+      required: false

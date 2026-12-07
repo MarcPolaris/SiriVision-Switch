@@ -1,0 +1,132 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "添加希力威视网管交换机",
+        "description": "使用本地 HTTP Basic 认证。该交换机只提供 CGI 网页，集成通过轮询页面读取数据。",
+        "data": {
+          "host": "主机地址",
+          "username": "用户名",
+          "password": "密码",
+          "scan_interval": "轮询间隔（秒）",
+          "ports": "要监控的端口",
+          "extended_sensors": "创建错误包计数实体",
+          "enable_controls": "启用控制实体",
+          "enable_dangerous": "启用重启按钮"
+        },
+        "data_description": {
+          "host": "IP 地址、主机名或完整 URL，例如 192.168.2.7",
+          "ports": "留空监控全部端口，也可填写 1-5,8,9 这样的范围",
+          "scan_interval": "最小 10 秒；嵌入式 Web 服务不宜高频轮询",
+          "extended_sensors": "为每个端口额外创建发送/接收错误包计数",
+          "enable_controls": "添加端口启用开关、速率选择器和动作按钮",
+          "enable_dangerous": "添加重启交换机按钮（重启期间所有端口会中断）"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新认证交换机",
+        "description": "交换机拒绝了已保存的凭据，请输入新的用户名和密码。",
+        "data": {
+          "username": "用户名",
+          "password": "密码"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接交换机或读取页面",
+      "invalid_auth": "用户名或密码错误",
+      "unknown": "未知错误"
+    },
+    "abort": {
+      "already_configured": "这台交换机已经添加过了",
+      "reauth_successful": "凭据已更新",
+      "reauth_failed": "找不到原配置条目"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "交换机选项",
+        "description": "修改选项后会重新加载集成。",
+        "data": {
+          "scan_interval": "轮询间隔（秒）",
+          "ports": "要监控的端口",
+          "extended_sensors": "创建错误包计数实体",
+          "enable_controls": "启用控制实体",
+          "enable_dangerous": "启用重启按钮"
+        },
+        "data_description": {
+          "ports": "留空监控全部端口，也可填写 1-5,8,9 这样的范围",
+          "enable_controls": "添加端口启用开关、速率选择器和动作按钮",
+          "enable_dangerous": "添加重启交换机按钮（重启期间所有端口会中断）"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "port_link": {
+        "name": "端口 {port} 链路"
+      }
+    },
+    "sensor": {
+      "port_speed": {
+        "name": "端口 {port} 速率"
+      },
+      "port_tx_packets": {
+        "name": "端口 {port} 发送包数"
+      },
+      "port_rx_packets": {
+        "name": "端口 {port} 接收包数"
+      },
+      "port_tx_rate": {
+        "name": "端口 {port} 发送速率"
+      },
+      "port_rx_rate": {
+        "name": "端口 {port} 接收速率"
+      },
+      "port_tx_errors": {
+        "name": "端口 {port} 发送错误包"
+      },
+      "port_rx_errors": {
+        "name": "端口 {port} 接收错误包"
+      },
+      "connected_ports": {
+        "name": "已连接端口数"
+      },
+      "total_tx_packets": {
+        "name": "发送包总数"
+      },
+      "total_rx_packets": {
+        "name": "接收包总数"
+      },
+      "config_overview": {
+        "name": "配置项数量"
+      }
+    },
+    "switch": {
+      "port_admin": {
+        "name": "端口 {port} 启用状态"
+      },
+      "pause_polling": {
+        "name": "暂停轮询"
+      }
+    },
+    "select": {
+      "port_speed_config": {
+        "name": "端口 {port} 配置速率"
+      }
+    },
+    "button": {
+      "save_config": {
+        "name": "保存配置"
+      },
+      "clear_stats": {
+        "name": "清除端口统计"
+      },
+      "reboot": {
+        "name": "重启交换机"
+      }
+    }
+  }
+}

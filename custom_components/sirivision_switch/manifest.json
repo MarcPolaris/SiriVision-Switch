@@ -1,0 +1,12 @@
+{
+  "domain": "sirivision_switch",
+  "name": "SiriVision",
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/MarcPolaris/SiriVision-Switch",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/MarcPolaris/SiriVision-Switch/issues",
+  "requirements": [],
+  "version": "2.1.0"
+}

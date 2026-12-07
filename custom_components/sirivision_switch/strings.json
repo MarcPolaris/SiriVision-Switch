@@ -1,0 +1,132 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a SiriVision Web-Smart switch",
+        "description": "Local HTTP Basic authentication is used. The switch only serves CGI HTML pages, so the integration polls them.",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password",
+          "scan_interval": "Poll interval (seconds)",
+          "ports": "Ports to monitor",
+          "extended_sensors": "Create error counter sensors",
+          "enable_controls": "Enable control entities",
+          "enable_dangerous": "Enable reboot button"
+        },
+        "data_description": {
+          "host": "IP address, hostname or full URL, e.g. 192.168.2.7",
+          "ports": "Leave empty for all ports, or use ranges like 1-5,8,9",
+          "scan_interval": "Minimum 10 seconds; embedded web servers dislike rapid polling",
+          "extended_sensors": "Adds TX/RX error packet counters per port",
+          "enable_controls": "Adds port on/off switches, speed selectors and action buttons",
+          "enable_dangerous": "Adds a reboot button - all ports go down while the switch restarts"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate the switch",
+        "description": "The switch rejected the stored credentials. Enter the new username and password.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the switch or read its pages",
+      "invalid_auth": "Invalid username or password",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This switch is already configured",
+      "reauth_successful": "Credentials updated",
+      "reauth_failed": "Could not find the original config entry"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SiriVision switch options",
+        "description": "Changing these options reloads the integration.",
+        "data": {
+          "scan_interval": "Poll interval (seconds)",
+          "ports": "Ports to monitor",
+          "extended_sensors": "Create error counter sensors",
+          "enable_controls": "Enable control entities",
+          "enable_dangerous": "Enable reboot button"
+        },
+        "data_description": {
+          "ports": "Leave empty for all ports, or use ranges like 1-5,8,9",
+          "enable_controls": "Adds port on/off switches, speed selectors and action buttons",
+          "enable_dangerous": "Adds a reboot button - all ports go down while the switch restarts"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "port_link": {
+        "name": "Port {port} link"
+      }
+    },
+    "sensor": {
+      "port_speed": {
+        "name": "Port {port} speed"
+      },
+      "port_tx_packets": {
+        "name": "Port {port} TX packets"
+      },
+      "port_rx_packets": {
+        "name": "Port {port} RX packets"
+      },
+      "port_tx_rate": {
+        "name": "Port {port} TX rate"
+      },
+      "port_rx_rate": {
+        "name": "Port {port} RX rate"
+      },
+      "port_tx_errors": {
+        "name": "Port {port} TX errors"
+      },
+      "port_rx_errors": {
+        "name": "Port {port} RX errors"
+      },
+      "connected_ports": {
+        "name": "Connected ports"
+      },
+      "total_tx_packets": {
+        "name": "Total TX packets"
+      },
+      "total_rx_packets": {
+        "name": "Total RX packets"
+      },
+      "config_overview": {
+        "name": "Configuration entries"
+      }
+    },
+    "switch": {
+      "port_admin": {
+        "name": "Port {port} admin state"
+      },
+      "pause_polling": {
+        "name": "Pause polling"
+      }
+    },
+    "select": {
+      "port_speed_config": {
+        "name": "Port {port} configured speed"
+      }
+    },
+    "button": {
+      "save_config": {
+        "name": "Save configuration"
+      },
+      "clear_stats": {
+        "name": "Clear port statistics"
+      },
+      "reboot": {
+        "name": "Reboot switch"
+      }
+    }
+  }
+}
