@@ -32,7 +32,7 @@
 | [适用范围与支持机型](#适用范围与支持机型) | 已实测硬件，以及如何测试自己的机型 |
 | [架构](#架构) | 从交换机 Web 管理页到 HA 实体的数据流 |
 | [亮点](#亮点) | 这个集成能做什么 |
-| [实体清单](#实体清单) | 10 开关 · 9 选择器 · 67 传感器 · 9 二元传感器 · 2 按钮 |
+| [实体清单](#实体清单) | 10 开关 · 9 选择器 · 67 传感器 · 9 二元传感器 · 3 按钮（重启默认关闭） |
 | [安装](#安装) | HACS 或手动安装 |
 | [配置](#配置) | 连接参数与轮询间隔 |
 | [自动化示例](#自动化示例) | 开箱即用的 YAML 片段 |
@@ -49,7 +49,7 @@ flowchart LR
     C --> W["10 开关"]
     C --> SEL["9 选择器"]
     C --> BS["9 二元传感器"]
-    C --> B["2 按钮"]
+    C --> B["3 按钮"]
     S1 --> HA["Home Assistant"]
     W --> HA
     SEL --> HA
@@ -115,7 +115,7 @@ flowchart LR
 | :-- | :-- |
 | 端口 N 链路状态 | 速率（配置/实际）、流控、包计数、pps、启用状态 |
 
-### 按钮（2）
+### 按钮（3）
 
 | <div align="center">按钮</div> | <div align="center">端点</div> | <div align="center">说明</div> |
 | :-- | :-- | :-- |
@@ -135,7 +135,7 @@ flowchart LR
 
 ### 手动
 
-把 `custom_components/sirivision_switch/` 复制到 HA 的 `config/` 目录，重启 Home Assistant。
+把 `custom_components/sirivision_switch/` 复制到 HA 的 `config/custom_components/` 目录，重启 Home Assistant。
 
 ## 配置
 

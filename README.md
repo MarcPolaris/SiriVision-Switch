@@ -32,7 +32,7 @@ The protocol was reverse-engineered from the SiriVision web console (CGI pages r
 | [Supported models](#supported-models) | Verified hardware and how to test your own |
 | [Architecture](#architecture) | Data flow from the switch web console to HA entities |
 | [Highlights](#highlights) | What the integration can do |
-| [Entities](#entities) | 10 switches · 9 selects · 67 sensors · 9 binary sensors · 2 buttons |
+| [Entities](#entities) | 10 switches · 9 selects · 67 sensors · 9 binary sensors · 3 buttons (reboot off by default) |
 | [Installation](#installation) | HACS or manual install |
 | [Configuration](#configuration) | Connection settings and polling intervals |
 | [Automation examples](#automation-examples) | Ready-to-use YAML snippets |
@@ -49,7 +49,7 @@ flowchart LR
     C --> W["10 switches"]
     C --> SEL["9 selects"]
     C --> BS["9 binary sensors"]
-    C --> B["2 buttons"]
+    C --> B["3 buttons"]
     S1 --> HA["Home Assistant"]
     W --> HA
     SEL --> HA
@@ -115,7 +115,7 @@ flowchart LR
 | :-- | :-- |
 | Port N link state | Speed (configured/actual), flow control, packet counters, pps, enable state |
 
-### Buttons (2)
+### Buttons (3)
 
 | <div align="center">Button</div> | <div align="center">Endpoint</div> | <div align="center">Notes</div> |
 | :-- | :-- | :-- |
@@ -135,7 +135,7 @@ Entity names are localized via `translations/zh-Hans.json`.
 
 ### Manual
 
-Copy `custom_components/sirivision_switch/` into your HA `config/` directory and restart Home Assistant.
+Copy `custom_components/sirivision_switch/` into your HA `config/custom_components/` directory and restart Home Assistant.
 
 ## Configuration
 
