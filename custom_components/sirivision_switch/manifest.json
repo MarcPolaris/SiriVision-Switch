@@ -1,4 +1,5 @@
 {
+  "codeowners": ["@MarcPolaris"],
   "domain": "sirivision_switch",
   "name": "SiriVision",
   "config_flow": true,
