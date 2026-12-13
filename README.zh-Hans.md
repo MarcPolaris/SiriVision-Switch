@@ -7,12 +7,12 @@
 
 *本地优先 · 无云依赖 · 无需 SNMP · 无需改固件*
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MarcPolaris&repository=SiriVision-Switch&category=integration)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-41BDF5.svg)](https://www.home-assistant.io/)
 [![Version](https://img.shields.io/github/v/release/MarcPolaris/SiriVision-Switch)](https://github.com/MarcPolaris/SiriVision-Switch/releases)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MarcPolaris&repository=SiriVision-Switch&category=integration)
+[![Open in Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MarcPolaris&repository=SiriVision-Switch&category=integration)
 
 [English](README.md) | **简体中文**
 </div>
@@ -33,7 +33,7 @@
 | [架构](#架构) | 从交换机 Web 管理页到 HA 实体的数据流 |
 | [亮点](#亮点) | 这个集成能做什么 |
 | [实体清单](#实体清单) | 10 开关 · 9 选择器 · 67 传感器 · 9 二元传感器 · 3 按钮（重启默认关闭） |
-| [安装](#安装) | HACS 或手动安装 |
+| [安装](#安装) | Marketplace 或手动安装 |
 | [配置](#配置) | 连接参数与轮询间隔 |
 | [自动化示例](#自动化示例) | 开箱即用的 YAML 片段 |
 | [工作原理与注意事项](#工作原理与注意事项) | CGI 抓取、安全写入、暂停轮询等内部机制 |
@@ -127,15 +127,39 @@ flowchart LR
 
 ## 安装
 
-### HACS（推荐）
+**Marketplace（推荐）**
 
-1. HACS → ⋮ → *自定义存储库*
-2. 添加 `MarcPolaris/SiriVision-Switch`，类别选 *集成*
-3. 安装 **SiriVision Switch**，然后重启 Home Assistant
+[![在 Marketplace 中打开](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MarcPolaris&repository=SiriVision-Switch&category=integration)
 
-### 手动
+Home Assistant 2026.11 起，HACS 已被内置的 **Marketplace（应用市场）** 取代。本仓库不在默认目录中，需要按链接添加：
 
-把 `custom_components/sirivision_switch/` 复制到 HA 的 `config/custom_components/` 目录，重启 Home Assistant。
+1. **设置 → Marketplace → 右上角「从链接添加」**。
+2. 粘贴 `https://github.com/MarcPolaris/SiriVision-Switch`。内容类型会自动识别为**集成**；如果弹窗要求选择，请手动选「集成」。
+3. 打开仓库页面，点 **安装**。
+4. 若 Home Assistant 提示需要重启，从「修复」里重启，再到**设置 → 设备与服务**添加集成。
+
+从 HACS 升级过来的用户无需任何操作——升级到 2026.11 或更新版本时，已安装内容和自定义仓库会自动迁移。
+
+<details>
+<summary>Home Assistant 2026.10 及更早（HACS）</summary>
+
+1. HACS → 右上角 ⋮ → **自定义存储库** → 添加 `https://github.com/MarcPolaris/SiriVision-Switch`，类别选**集成**。
+2. 搜索 **SiriVision Switch** 并安装。
+3. 重启 Home Assistant。
+
+</details>
+
+**手动安装**
+
+把 `custom_components/sirivision_switch/` 复制到 HA 的 `config/custom_components/` 目录，重启 Home Assistant。手动安装不会收到更新通知。
+
+#### 更新
+
+Marketplace 会为本仓库创建一个 update 实体，新版本出现在**设置 → 更新**中并附带发布说明；更新集成后需重启 Home Assistant 生效。
+
+#### 卸载
+
+在 Marketplace 打开本仓库页面，右上角三点菜单 → **卸载**。若集成仍在配置中，先在**设置 → 设备与服务**中删除该条目，或直接选「删除并卸载」。
 
 ## 配置
 

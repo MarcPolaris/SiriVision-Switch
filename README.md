@@ -7,12 +7,12 @@
 
 *Local-first · No cloud · No SNMP required · No firmware modification*
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MarcPolaris&repository=SiriVision-Switch&category=integration)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-41BDF5.svg)](https://www.home-assistant.io/)
 [![Version](https://img.shields.io/github/v/release/MarcPolaris/SiriVision-Switch)](https://github.com/MarcPolaris/SiriVision-Switch/releases)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MarcPolaris&repository=SiriVision-Switch&category=integration)
+[![Open in Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MarcPolaris&repository=SiriVision-Switch&category=integration)
 
 **English** | [简体中文](README.zh-Hans.md)
 </div>
@@ -33,7 +33,7 @@ The protocol was reverse-engineered from the SiriVision web console (CGI pages r
 | [Architecture](#architecture) | Data flow from the switch web console to HA entities |
 | [Highlights](#highlights) | What the integration can do |
 | [Entities](#entities) | 10 switches · 9 selects · 67 sensors · 9 binary sensors · 3 buttons (reboot off by default) |
-| [Installation](#installation) | HACS or manual install |
+| [Installation](#installation) | Marketplace or manual install |
 | [Configuration](#configuration) | Connection settings and polling intervals |
 | [Automation examples](#automation-examples) | Ready-to-use YAML snippets |
 | [How it works](#how-it-works) | CGI scraping, safe writes, pause polling and other internals |
@@ -127,15 +127,39 @@ Entity names are localized via `translations/zh-Hans.json`.
 
 ## Installation
 
-### HACS (recommended)
+**Marketplace (recommended)**
 
-1. HACS → ⋮ → *Custom repositories*
-2. Add `MarcPolaris/SiriVision-Switch`, category *Integration*
-3. Install **SiriVision Switch**, then restart Home Assistant
+[![Open in Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MarcPolaris&repository=SiriVision-Switch&category=integration)
 
-### Manual
+Home Assistant 2026.11 replaced HACS with the built-in **Marketplace**. This repository is not in the default catalog, so add it by link:
 
-Copy `custom_components/sirivision_switch/` into your HA `config/custom_components/` directory and restart Home Assistant.
+1. **Settings → Marketplace → Add from link** (top right).
+2. Paste `https://github.com/MarcPolaris/SiriVision-Switch`. The content type is detected as **Integration**; pick it manually if the dialog asks.
+3. Open the repository and select **Install**.
+4. If Home Assistant asks for a restart, restart from the repair, then add the integration under **Settings → Devices & services**.
+
+Already on HACS? Nothing to do - HACS content and custom repositories are migrated automatically when Home Assistant upgrades to 2026.11 or newer.
+
+<details>
+<summary>Home Assistant 2026.10 and older (HACS)</summary>
+
+1. HACS → ⋮ → **Custom repositories** → add `https://github.com/MarcPolaris/SiriVision-Switch`, category **Integration**.
+2. Search for **SiriVision Switch** and install it.
+3. Restart Home Assistant.
+
+</details>
+
+**Manual**
+
+Copy `custom_components/sirivision_switch/` into your HA `config/custom_components/` directory and restart Home Assistant. A manual install gets no update notifications.
+
+#### Updating
+
+The Marketplace creates an update entity for this repository. New versions show up under **Settings → Updates** together with their release notes; after updating an integration, restart Home Assistant to apply it.
+
+#### Removing
+
+Open the repository page in the Marketplace, select the three-dot menu → **Uninstall**. If the integration is still configured, remove its entry under **Settings → Devices & services** first, or use **Delete and uninstall**.
 
 ## Configuration
 
