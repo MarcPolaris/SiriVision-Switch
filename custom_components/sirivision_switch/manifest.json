@@ -1,6 +1,9 @@
 {
   "domain": "sirivision_switch",
   "name": "SiriVision",
+  "categories": [
+    "computers_network"
+  ],
   "codeowners": [
     "@MarcPolaris"
   ],
