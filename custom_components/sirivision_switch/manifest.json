@@ -1,7 +1,9 @@
 {
-  "codeowners": ["@MarcPolaris"],
   "domain": "sirivision_switch",
   "name": "SiriVision",
+  "codeowners": [
+    "@MarcPolaris"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/MarcPolaris/SiriVision-Switch",
